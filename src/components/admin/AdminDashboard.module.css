@@ -1,0 +1,616 @@
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 5px;
+  color: #2878d0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.pageHeading h2 {
+  color: #17243a;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.pageHeading p {
+  margin-top: 5px;
+  color: #8490a2;
+  font-size: 12px;
+}
+
+.storeButton {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 16px;
+  border: 1px solid #e5eaf1;
+  border-radius: 10px;
+  background: #fff;
+  color: #34445d;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.storeButton:hover {
+  border-color: #2878d0;
+  color: #2878d0;
+  transform: translateY(-1px);
+}
+
+/* Statistics */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #edf0f5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 36, 58, 0.025);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(23, 36, 58, 0.06);
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #778398;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.statIcon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.blue {
+  background: #eaf3ff;
+  color: #2878d0;
+}
+
+.gold {
+  background: #fff5df;
+  color: #d89a21;
+}
+
+.purple {
+  background: #f2edff;
+  color: #8562d5;
+}
+
+.green {
+  background: #e9f8f1;
+  color: #26996a;
+}
+
+.statValue {
+  display: block;
+  margin-top: 15px;
+  color: #17243a;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.statDescription {
+  display: block;
+  margin-top: 3px;
+  color: #9aa4b3;
+  font-size: 10px;
+}
+
+/* Panels */
+
+.analyticsGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(270px, 0.85fr);
+  gap: 18px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #edf0f5;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 36, 58, 0.025);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.panelHeader h3 {
+  color: #17243a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panelHeader p {
+  margin-top: 4px;
+  color: #929dad;
+  font-size: 10px;
+}
+
+.panelIcon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #eef5ff;
+  color: #2878d0;
+}
+
+.chart {
+  width: 100%;
+  height: 265px;
+  margin-top: 18px;
+  direction: ltr;
+}
+
+.chartEmpty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px dashed #e5eaf1;
+  border-radius: 12px;
+  color: #a1adbd;
+  text-align: center;
+}
+
+.chartEmpty svg {
+  color: #b3c5db;
+}
+
+.chartEmpty strong {
+  color: #53647b;
+  font-size: 12px;
+}
+
+.chartEmpty span {
+  padding: 0 10px;
+  font-size: 10px;
+}
+
+/* Order summary */
+
+.orderSummary {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 20px;
+}
+
+.orderTotal {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 11px;
+  background: #f5f8fc;
+  color: #64738a;
+  font-size: 11px;
+}
+
+.orderTotal strong {
+  color: #17243a;
+  font-size: 22px;
+}
+
+.statusRow {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f2f6;
+  color: #64738a;
+  font-size: 11px;
+}
+
+.statusRow:last-child {
+  border-bottom: 0;
+}
+
+.statusRow > strong {
+  color: #34445d;
+  font-size: 12px;
+}
+
+.statusName {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.dotPending,
+.dotConfirmed,
+.dotCancelled {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.dotPending {
+  background: #e6a32b;
+}
+
+.dotConfirmed {
+  background: #26996a;
+}
+
+.dotCancelled {
+  background: #e16b73;
+}
+
+.textLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 11px;
+  border-radius: 9px;
+  background: #edf5ff;
+  color: #2878d0;
+  font-size: 11px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.textLink:hover {
+  background: #e1eeff;
+}
+
+/* Orders table */
+
+.viewAll {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #2878d0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.viewAll:hover {
+  color: #175da9;
+}
+
+.tableWrapper {
+  width: 100%;
+  margin-top: 21px;
+  overflow-x: auto;
+}
+
+.ordersTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ordersTable th {
+  padding: 13px 12px;
+  border-top: 1px solid #edf0f5;
+  border-bottom: 1px solid #edf0f5;
+  background: #f9fafc;
+  color: #8490a2;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ordersTable th:first-child {
+  border-radius: 0 9px 9px 0;
+}
+
+.ordersTable th:last-child {
+  border-radius: 9px 0 0 9px;
+}
+
+.ordersTable td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #f0f2f6;
+  color: #53647b;
+  font-size: 11px;
+}
+
+.ordersTable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ordersTable tbody tr:hover {
+  background: #fbfcfe;
+}
+
+.orderId {
+  color: #2878d0;
+  font-weight: 700;
+}
+
+.customerCell {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.customerAvatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #edf3fb;
+  color: #2878d0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.customerCell strong,
+.customerCell span {
+  display: block;
+}
+
+.customerCell strong {
+  color: #34445d;
+  font-size: 11px;
+}
+
+.customerCell span {
+  max-width: 150px;
+  margin-top: 2px;
+  overflow: hidden;
+  color: #99a3b1;
+  font-size: 9px;
+  text-overflow: ellipsis;
+}
+
+.dateCell {
+  color: #778398;
+}
+
+.amount {
+  color: #17243a;
+  font-size: 11px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.pending {
+  background: #fff5df;
+  color: #b47b15;
+}
+
+.confirmed {
+  background: #e9f8f1;
+  color: #25875f;
+}
+
+.cancelled {
+  background: #fff0f0;
+  color: #cf5963;
+}
+
+/* Empty states */
+
+.emptyOrders {
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #edf5ff;
+  color: #2878d0;
+}
+
+.emptyOrders strong {
+  color: #34445d;
+  font-size: 13px;
+}
+
+.emptyOrders > span {
+  color: #929dad;
+  font-size: 10px;
+}
+
+/* Footer note */
+
+.bottomNote {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  border: 1px solid #e6edf7;
+  border-radius: 10px;
+  background: #f7faff;
+  color: #73839a;
+  font-size: 10px;
+}
+
+.bottomNote svg {
+  flex-shrink: 0;
+  color: #2878d0;
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .analyticsGrid {
+    grid-template-columns: minmax(0, 1.4fr) minmax(240px, 0.9fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .analyticsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    gap: 17px;
+  }
+
+  .pageHeading {
+    align-items: flex-start;
+  }
+
+  .pageHeading h2 {
+    font-size: 17px;
+  }
+
+  .pageHeading p {
+    max-width: 250px;
+    font-size: 10px;
+  }
+
+  .storeButton {
+    min-height: 36px;
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .statsGrid {
+    gap: 10px;
+  }
+
+  .statCard {
+    padding: 13px;
+    border-radius: 12px;
+  }
+
+  .statTop {
+    font-size: 10px;
+  }
+
+  .statIcon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .statIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .statValue {
+    margin-top: 11px;
+    font-size: 21px;
+  }
+
+  .statDescription {
+    font-size: 9px;
+  }
+
+  .panel {
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  .panelHeader h3 {
+    font-size: 12px;
+  }
+
+  .panelHeader p {
+    font-size: 9px;
+  }
+
+  .chart {
+    height: 220px;
+  }
+
+  .ordersTable th,
+  .ordersTable td {
+    padding: 12px 9px;
+  }
+
+  .bottomNote {
+    align-items: flex-start;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 370px) {
+  .pageHeading {
+    flex-direction: column;
+  }
+
+  .storeButton {
+    align-self: flex-start;
+  }
+
+  .statCard {
+    padding: 11px;
+  }
+
+  .statValue {
+    font-size: 19px;
+  }
+}

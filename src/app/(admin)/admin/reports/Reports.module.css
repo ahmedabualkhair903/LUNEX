@@ -1,0 +1,158 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.heading h1 {
+  margin: 7px 0;
+  color: #17243a;
+  font-size: 27px;
+}
+
+.heading p,
+.statCard small,
+.sectionHeading p,
+.summaryCard > p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.eyebrow {
+  color: #2878d0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.statCard,
+.chartCard,
+.summaryCard {
+  padding: 20px;
+  border: 1px solid #edf0f5;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.icon,
+.chartIcon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  margin-bottom: 13px;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf5ff;
+  color: #2878d0;
+}
+
+.statCard > span {
+  display: block;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.statCard > strong {
+  display: block;
+  margin: 7px 0;
+  color: #17243a;
+  font-size: 23px;
+}
+
+.chartCard {
+  min-width: 0;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sectionHeading h2,
+.summaryCard h2 {
+  margin: 0 0 7px;
+  color: #17243a;
+  font-size: 16px;
+}
+
+.chartIcon {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.chart {
+  width: 100%;
+  height: 300px;
+  margin-top: 20px;
+  direction: ltr;
+}
+
+.bottomGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.summaryCard > p {
+  margin-bottom: 18px;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-top: 1px solid #f0f2f6;
+  color: #536176;
+  font-size: 13px;
+}
+
+.summaryRow strong {
+  color: #17243a;
+}
+
+.summaryRow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summaryRow i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.pendingDot {
+  background: #e5a52c;
+}
+
+.confirmedDot {
+  background: #2b9b62;
+}
+
+.cancelledDot {
+  background: #d45c43;
+}
+
+@media (max-width: 750px) {
+  .stats,
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    height: 250px;
+  }
+}

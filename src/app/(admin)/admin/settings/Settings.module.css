@@ -1,0 +1,306 @@
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 950px;
+  min-width: 0;
+}
+
+.heading h1 {
+  margin: 7px 0;
+  color: #17243a;
+  font-size: 27px;
+}
+
+.heading p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.eyebrow {
+  color: #2878d0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.settingsCard {
+  padding: 22px;
+  border: 1px solid #edf0f5;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.sectionIcon,
+.infoIcon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf5ff;
+  color: #2878d0;
+}
+
+.sectionHeading h2,
+.infoCard h2 {
+  margin: 0 0 6px;
+  color: #17243a;
+  font-size: 15px;
+}
+
+.sectionHeading p,
+.infoCard p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Form fields */
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+  padding-top: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.field > span,
+.currencyField > label {
+  color: #536176;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.currencyField select {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #17243a;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.7;
+}
+
+.field input:focus,
+.field textarea:focus,
+.currencyField select:focus,
+.numberInput:focus-within {
+  border-color: #2878d0;
+  box-shadow: 0 0 0 3px rgb(40 120 208 / 9%);
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.currencyField {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-width: 450px;
+  padding-top: 20px;
+}
+
+.currencyField select {
+  cursor: pointer;
+}
+
+.currencyField > span {
+  color: #8490a3;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.numberInput {
+  display: flex;
+  align-items: center;
+  min-height: 43px;
+  overflow: hidden;
+  border: 1px solid #e5eaf1;
+  border-radius: 9px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.numberInput input {
+  min-width: 0;
+  min-height: 41px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+.numberInput > span {
+  padding: 0 12px;
+  color: #8490a3;
+  font-size: 12px;
+  font-weight: 600;
+  direction: ltr;
+}
+
+.fieldHint {
+  margin: 15px 0 0;
+  color: #8490a3;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Toggle settings */
+
+.settingRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 19px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.settingRow:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.settingRow > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.settingRow strong {
+  color: #17243a;
+  font-size: 13px;
+}
+
+.settingRow span {
+  color: #8490a3;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.settingRow input {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #2878d0;
+  cursor: pointer;
+}
+
+/* Information */
+
+.infoCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 19px;
+  border: 1px solid #e5edf7;
+  border-radius: 13px;
+  background: #f8fbff;
+}
+
+.infoIcon {
+  background: #e9f2ff;
+}
+
+.infoCard h2 {
+  margin-bottom: 7px;
+}
+
+/* Save actions */
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 19px;
+  border: 0;
+  border-radius: 9px;
+  background: #17243a;
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.actions button:hover {
+  background: #2878d0;
+}
+
+.success {
+  color: #21834b;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .settingsCard {
+    padding: 17px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
+
+  .settingRow {
+    align-items: flex-start;
+  }
+
+  .actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+
+  .infoCard {
+    padding: 16px;
+  }
+}

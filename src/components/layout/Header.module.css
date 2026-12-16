@@ -1,0 +1,152 @@
+
+.header {
+  position: relative;
+  z-index: 100;
+  width: 100%;
+  color: #ffffff;
+  background-color: #17243a;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+    linear-gradient(120deg, #17243a 0%, #1d2c45 50%, #142137 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}
+
+.topBar {
+  min-height: 36px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(7, 15, 29, 0.22);
+}
+
+.topPromotions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.promotion {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #d1d9e5;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.promotionIcon {
+  color: #f5b942;
+  font-size: 14px;
+}
+
+.mainBar {
+  min-height: 100px;
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.searchWrapper {
+  flex: 1;
+  min-width: 180px;
+  display: flex;
+  justify-content: center;
+}
+
+.actionsWrapper {
+  flex-shrink: 0;
+}
+
+.bottomBar {
+  min-height: 58px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(7, 15, 29, 0.42);
+}
+
+@media (max-width: 1100px) {
+  .mainBar {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 850px) {
+  .mainBar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .searchWrapper {
+    order: 3;
+    flex-basis: 100%;
+    min-width: 100%;
+  }
+
+  .actionsWrapper {
+    margin-inline-start: auto;
+  }
+
+  .bottomBar {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .topBar {
+    padding: 8px 4%;
+  }
+
+  .topPromotions {
+    width: 100%;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .promotion {
+    font-size: 10px;
+  }
+
+  .mainBar {
+    padding: 13px 4%;
+    gap: 13px;
+  }
+
+  .logoWrapper {
+    gap: 9px;
+  }
+
+  .actionsWrapper {
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .actionsWrapper > nav {
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .bottomBar {
+    display: none;
+  }
+
+  .searchWrapper {
+    order: 3;
+    flex-basis: 100%;
+  }
+}

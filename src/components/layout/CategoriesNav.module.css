@@ -1,0 +1,33 @@
+
+.categoriesNav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 35px;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eeeeee;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 14px;
+  scrollbar-width: none;
+}
+
+.categoriesNav::-webkit-scrollbar {
+  display: none;
+}
+
+.categoriesNav a {
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+
+.categoriesNav a:hover {
+  color: #2878d0;
+}
+
+@media (max-width: 850px) {
+  .categoriesNav {
+    justify-content: flex-start;
+    gap: 24px;
+  }
+}

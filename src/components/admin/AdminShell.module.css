@@ -1,0 +1,36 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  direction: rtl;
+  background: #f4f6fa;
+  color: #17243a;
+}
+
+.mainArea {
+  min-width: 0;
+  flex: 1;
+  margin-right: 270px;
+}
+
+.content {
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+@media (max-width: 900px) {
+  .mainArea {
+    margin-right: 0;
+  }
+
+  .content {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .content {
+    padding: 16px 12px 28px;
+  }
+}

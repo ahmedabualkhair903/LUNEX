@@ -1,0 +1,48 @@
+
+.actions {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 3;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid #e9edf2;
+  border-radius: 50%;
+  background: #fff;
+  color: #536174;
+  font-size: 21px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(23, 36, 58, 0.08);
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.action:hover {
+  transform: scale(1.08);
+  color: #e34d62;
+}
+
+.active {
+  border-color: #f8dce1;
+  background: #fff0f2;
+  color: #e34d62;
+}
+
+@media (max-width: 700px) {
+  .actions {
+    top: 8px;
+    inset-inline-end: 8px;
+  }
+
+  .action {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+}

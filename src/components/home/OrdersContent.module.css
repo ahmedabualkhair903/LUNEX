@@ -1,0 +1,279 @@
+
+.container {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  color: #17243a;
+}
+
+/* Orders list */
+
+.order {
+  padding: 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(23, 36, 58, 0.045);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.order:hover {
+  border-color: #d7e0eb;
+  box-shadow: 0 8px 25px rgba(23, 36, 58, 0.075);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.header h3 {
+  margin: 0;
+  color: #17243a;
+  font-size: 16px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid #d8eadf;
+  border-radius: 20px;
+  background: #f1faf4;
+  color: #21834a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cancelledStatus {
+  border-color: #f1dada;
+  background: #fff3f3;
+  color: #c43d3d;
+}
+
+/* Products */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 18px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.productImage {
+  position: relative;
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  overflow: hidden;
+  border: 1px solid #edf0f4;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.productImage img {
+  object-fit: contain;
+  padding: 5px;
+}
+
+.productInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.productInfo strong {
+  color: #17243a;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.productDetails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: #788497;
+  font-size: 12px;
+}
+
+/* Footer */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f4;
+}
+
+.footer > strong {
+  color: #17243a;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.orderActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.orderActions a,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease, transform 0.2s ease;
+}
+
+.orderActions a {
+  border: 1px solid #17243a;
+  background: #17243a;
+  color: #fff;
+}
+
+.orderActions a:hover {
+  border-color: #263d60;
+  background: #263d60;
+  transform: translateY(-1px);
+}
+
+.button {
+  border: 1px solid #f1caca;
+  background: #fff;
+  color: #c43d3d;
+}
+
+.button:hover {
+  border-color: #c43d3d;
+  background: #c43d3d;
+  color: #fff;
+}
+
+/* Empty state */
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 280px;
+  padding: 35px 20px;
+  border: 1px solid #e8edf3;
+  border-radius: 15px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty h2 {
+  margin: 0;
+  color: #17243a;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.empty p {
+  margin: 0;
+  color: #788497;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.empty a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  margin-top: 5px;
+  border-radius: 9px;
+  background: #17243a;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.empty a:hover {
+  background: #263d60;
+}
+
+/* Responsive */
+
+@media (max-width: 650px) {
+  .order {
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .header h3 {
+    font-size: 14px;
+  }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer > strong {
+    font-size: 16px;
+  }
+
+  .orderActions {
+    width: 100%;
+  }
+
+  .orderActions a,
+  .orderActions .button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 400px) {
+  .orderActions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orderActions > * {
+    width: 100%;
+  }
+}

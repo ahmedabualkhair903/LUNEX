@@ -1,0 +1,178 @@
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 290px;
+  width: 90%;
+  margin: 58px auto;
+  padding: 45px 55px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 185, 66, 0.2);
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(40, 120, 208, 0.25),
+      transparent 35%
+    ),
+    linear-gradient(115deg, #17243a, #203b5d);
+  color: #ffffff;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  border-radius: 30px;
+  background: rgba(245, 185, 66, 0.1);
+  color: #f5b942;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.content h2 {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.content p {
+  max-width: 470px;
+  margin: 0 0 25px;
+  color: #c7d2df;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 1px solid #f5b942;
+  border-radius: 9px;
+  background: #f5b942;
+  color: #17243a;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  border-color: #ffd477;
+  background: #ffd477;
+}
+
+.decoration {
+  position: absolute;
+  top: 50%;
+  right: 12%;
+  display: flex;
+  width: 230px;
+  height: 230px;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%) rotate(-12deg);
+  border: 1px solid rgba(245, 185, 66, 0.28);
+  border-radius: 50%;
+  color: rgba(245, 185, 66, 0.2);
+}
+
+.decoration::before,
+.decoration::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+}
+
+.decoration::before {
+  inset: 15px;
+}
+
+.decoration::after {
+  inset: 32px;
+}
+
+.decoration span {
+  font-size: 145px;
+  font-weight: 900;
+}
+
+@media (max-width: 700px) {
+  .banner {
+    width: 92%;
+    min-height: 260px;
+    margin: 40px auto;
+    padding: 30px 24px;
+    border-radius: 15px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .eyebrow {
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+
+  .content h2 {
+    max-width: 300px;
+    font-size: 25px;
+  }
+
+  .content p {
+    max-width: 280px;
+    font-size: 12px;
+  }
+
+  .button {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 12px;
+  }
+
+  .decoration {
+    right: -100px;
+    width: 190px;
+    height: 190px;
+    opacity: 0.65;
+  }
+
+  .decoration span {
+    font-size: 115px;
+  }
+}
+
+@media (max-width: 380px) {
+  .banner {
+    padding: 25px 18px;
+  }
+
+  .content h2 {
+    font-size: 22px;
+  }
+
+  .content p {
+    max-width: 240px;
+  }
+}

@@ -1,0 +1,235 @@
+
+.navigation {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.allItems {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.allItemsLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid rgba(245, 185, 66, 0.35);
+  border-radius: 9px;
+  color: #f5d38b;
+  background: rgba(245, 185, 66, 0.08);
+  font-size: 12px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.allItemsLink:hover {
+  border-color: #f5b942;
+  background: rgba(245, 185, 66, 0.16);
+}
+
+.menuIcon {
+  font-size: 16px;
+}
+
+.arrow {
+  color: #f5b942;
+  font-size: 15px;
+  transition: transform 0.2s ease;
+}
+
+.allItems:hover .arrow,
+.allItems:focus-within .arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 9px);
+  inset-inline-start: 0;
+  z-index: 200;
+  display: none;
+  width: 230px;
+  padding: 7px;
+  border: 1px solid #e2e8f0;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.allItems:hover .dropdown,
+.allItems:focus-within .dropdown {
+  display: block;
+}
+
+.dropdownLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 7px;
+  color: #17243a;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.dropdownLink:hover {
+  background: #f1f5f9;
+  color: #2878d0;
+}
+
+.dropdownArrow {
+  color: #94a3b8;
+  font-size: 18px;
+}
+
+.navigation[dir="rtl"] .dropdownArrow {
+  transform: rotate(180deg);
+}
+
+/* Category links */
+
+.categoryLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+  scroll-behavior: smooth;
+}
+
+.categoryLinks::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  color: #dce5f1;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.categoryLink:hover {
+  color: #f5d38b;
+  border-color: rgba(245, 185, 66, 0.4);
+  background: rgba(245, 185, 66, 0.1);
+}
+
+.extraLinks {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.premiumLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #f5b942;
+  border-radius: 8px;
+  color: #17243a;
+  background: #f5b942;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.premiumLink:hover {
+  background: #ffd16b;
+  transform: translateY(-2px);
+}
+
+.categoryLink:focus-visible,
+.allItemsLink:focus-visible,
+.premiumLink:focus-visible,
+.dropdownLink:focus-visible {
+  outline: 2px solid #f5b942;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .navigation {
+    gap: 10px;
+  }
+
+  .categoryLinks {
+    gap: 7px;
+  }
+
+  .categoryLink {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .allItemsLink {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .premiumLink {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 850px) {
+  .navigation {
+    gap: 12px;
+  }
+
+  .categoryLinks {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navigation {
+    gap: 12px;
+  }
+
+  .categoryLink {
+    min-height: 34px;
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+
+  .extraLinks {
+    display: none;
+  }
+}

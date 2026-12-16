@@ -1,0 +1,74 @@
+
+.button {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  border: 1px solid #e6a92c;
+  border-radius: 50%;
+
+  background: #f5b942;
+  color: #17243a;
+
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px rgba(23, 36, 58, 0.18);
+
+  transform: translateX(-50%);
+  animation: appear 0.25s ease;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translate(-50%, -4px);
+  background: #ffd77f;
+  box-shadow: 0 7px 20px rgba(23, 36, 58, 0.22);
+}
+
+.button:active {
+  transform: translate(-50%, -1px);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 600px) {
+  .button {
+    left: 50%;
+    bottom: 20px;
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    animation: none;
+    transition: none;
+  }
+}

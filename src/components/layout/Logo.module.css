@@ -1,0 +1,52 @@
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  direction: ltr;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mark {
+  width: 47px;
+  height: 47px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 12px rgba(233, 185, 87, 0.15));
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
+}
+
+.logo:hover .mark {
+  transform: translateY(-2px) rotate(-4deg);
+  filter: drop-shadow(0 5px 17px rgba(233, 185, 87, 0.38));
+}
+
+.name {
+  color: #f8fafc;
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+  line-height: 1;
+}
+
+.name span {
+  color: #edc36f;
+}
+
+@media (max-width: 600px) {
+  .mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .name {
+    font-size: 22px;
+  }
+
+  .logo {
+    gap: 8px;
+  }
+}

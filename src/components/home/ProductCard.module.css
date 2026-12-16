@@ -1,0 +1,260 @@
+
+.card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #e7ebf0;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 36, 58, 0.035);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: #cbd9e8;
+  box-shadow: 0 12px 28px rgba(23, 36, 58, 0.1);
+}
+
+.imageLink {
+  display: block;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, #f8fafc, #f0f3f7);
+}
+
+.image {
+  object-fit: contain;
+  padding: 13px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.055);
+}
+
+.discount {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  inset-inline-start: 12px;
+  padding: 6px 9px;
+  border: 1px solid rgba(245, 185, 66, 0.4);
+  border-radius: 7px;
+  background: #f5b942;
+  color: #17243a;
+  font-size: 11px;
+  font-weight: 800;
+  direction: ltr;
+}
+
+.content {
+  position: static;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: 14px 13px 13px;
+}
+
+.name {
+  display: -webkit-box;
+  min-height: 44px;
+  overflow: hidden;
+  color: #17243a;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.7;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  transition: color 0.2s ease;
+}
+
+.name:hover {
+  color: #2878d0;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 7px 0 11px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.stars {
+  color: #e5a934;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.reviews {
+  color: #9aa4b2;
+  font-size: 10px;
+}
+
+.price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  margin-bottom: 12px;
+}
+
+.price strong {
+  color: #17243a;
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.price strong + * {
+  color: #9aa4b2;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .card {
+    border-radius: 12px;
+  }
+
+  .imageWrapper {
+    aspect-ratio: 1 / 1.05;
+  }
+
+  .image {
+    padding: 9px;
+  }
+
+  .discount {
+    top: 8px;
+    inset-inline-start: 8px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .content {
+    padding: 10px 9px 11px;
+  }
+
+  .name {
+    min-height: 41px;
+    font-size: 12px;
+  }
+
+  .rating {
+    gap: 4px;
+    margin: 6px 0 9px;
+    font-size: 10px;
+  }
+
+  .stars {
+    font-size: 13px;
+  }
+
+  .price {
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .price strong {
+    font-size: 15px;
+  }
+}
+/* =====================================
+   Product Card - Mobile Layout
+===================================== */
+
+@media (max-width: 480px) {
+  .card {
+    border-radius: 11px;
+    box-shadow: 0 2px 9px rgba(23, 36, 58, 0.045);
+  }
+
+  .imageWrapper {
+    aspect-ratio: 1 / 0.96;
+  }
+
+  .image {
+    padding: 7px;
+  }
+
+  .discount {
+    top: 6px;
+    inset-inline-start: 6px;
+    padding: 4px 6px;
+    border-radius: 5px;
+    font-size: 9px;
+  }
+
+  .content {
+    padding: 8px 8px 9px;
+  }
+
+  .name {
+    min-height: 36px;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .rating {
+    gap: 3px;
+    margin: 5px 0 7px;
+    font-size: 9px;
+  }
+
+  .stars {
+    font-size: 12px;
+  }
+
+  .reviews {
+    font-size: 9px;
+  }
+
+  .price {
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .price strong {
+    font-size: 13px;
+  }
+
+  .price strong + * {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .content {
+    padding-inline: 6px;
+  }
+
+  .name {
+    font-size: 10px;
+  }
+
+  .price strong {
+    font-size: 12px;
+  }
+}

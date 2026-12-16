@@ -1,0 +1,10 @@
+
+.section {
+  margin: 55px 5%;
+}
+
+@media (max-width: 700px) {
+  .section {
+    margin: 40px 4%;
+  }
+}
