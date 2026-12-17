@@ -1,8 +1,8 @@
-
 "use client";
 
 import { useState } from "react";
 import type { Product } from "@/types/product";
+import type { LanguageCode } from "@/types/locale";
 import { useAppDispatch } from "@/store/hooks";
 import { addToCart } from "@/features/cart/cartSlice";
 import { useTranslation } from "@/hooks/useTranslation";
@@ -15,13 +15,25 @@ interface AddToCartButtonProps {
   disabled?: boolean;
 }
 
+const purchasedLabels: Record<LanguageCode, string> = {
+  ar: "تم الشراء ✓",
+  en: "Purchased ✓",
+  fr: "Acheté ✓",
+  es: "Comprado ✓",
+  de: "Gekauft ✓",
+  tr: "Satın alındı ✓",
+  zh: "已购买 ✓",
+  ja: "購入済み ✓",
+  pt: "Comprado ✓",
+};
+
 export default function AddToCartButton({
   product,
   selectedVariants = {},
   disabled = false,
 }: AddToCartButtonProps) {
   const dispatch = useAppDispatch();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const [isPurchased, setIsPurchased] = useState(false);
 
   const isUnavailable =
@@ -63,7 +75,7 @@ export default function AddToCartButton({
       {requiresSelection
         ? t.selectOptions
         : isPurchased
-          ? "تم الشراء ✓"
+          ? purchasedLabels[language]
           : t.addToCart}
     </button>
   );
