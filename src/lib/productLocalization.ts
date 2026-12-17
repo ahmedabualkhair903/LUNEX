@@ -387,6 +387,50 @@ const translations: Record<string, Record<LanguageCode, string>> = {
     ja: "ヒールの種類",
     pt: "Tipo de salto",
   },
+  length: {
+    ar: "الطول",
+    en: "Length",
+    fr: "Longueur",
+    es: "Longitud",
+    de: "Länge",
+    tr: "Uzunluk",
+    zh: "长度",
+    ja: "長さ",
+    pt: "Comprimento",
+  },
+  midi: {
+    ar: "ميدي",
+    en: "Midi",
+    fr: "Mi-long",
+    es: "Midi",
+    de: "Midi",
+    tr: "Midi",
+    zh: "中长款",
+    ja: "ミディ丈",
+    pt: "Midi",
+  },
+  pattern: {
+    ar: "النقشة",
+    en: "Pattern",
+    fr: "Motif",
+    es: "Estampado",
+    de: "Muster",
+    tr: "Desen",
+    zh: "图案",
+    ja: "柄",
+    pt: "Estampa",
+  },
+  floral: {
+    ar: "زهور",
+    en: "Floral",
+    fr: "Floral",
+    es: "Floral",
+    de: "Blumenmuster",
+    tr: "Çiçekli",
+    zh: "花卉",
+    ja: "花柄",
+    pt: "Floral",
+  },
   medium: {
     ar: "متوسط",
     en: "Medium",
@@ -503,6 +547,14 @@ const aliases: Record<string, string> = {
   "متوسط": "medium",
   "المناسبات والعمل": "occasionsWork",
   "الوزن": "weight",
+  "الطول": "length",
+  "ميدي": "midi",
+  "النقشة": "pattern",
+  "زهور": "floral",
+  "زهري": "floral",
+  "زهرية": "floral",
+  "floral": "floral",
+  "flowers": "floral",
   "الأبعاد": "dimensions",
   "الضمان": "warranty",
   "السعة": "capacity",
@@ -528,7 +580,7 @@ export function getLocalizedProductAttribute(
   value: string,
   language: LanguageCode
 ): string {
-  const normalizedValue = value.trim().toLowerCase();
+  const normalizedValue = value.normalize("NFC").trim().toLocaleLowerCase();
 
   const alias = aliases[normalizedValue];
 
