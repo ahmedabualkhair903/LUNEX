@@ -12,33 +12,33 @@ import styles from "./AddToCartButton.module.css";
 interface AddToCartButtonProps {
   product: Product;
   selectedVariants?: Record<string, string>;
+  quantity?: number;
   disabled?: boolean;
 }
 
 const purchasedLabels: Record<LanguageCode, string> = {
-  ar: "تم الشراء ✓",
-  en: "Purchased ✓",
-  fr: "Acheté ✓",
-  es: "Comprado ✓",
-  de: "Gekauft ✓",
-  tr: "Satın alındı ✓",
-  zh: "已购买 ✓",
-  ja: "購入済み ✓",
-  pt: "Comprado ✓",
+  ar: "تمت الإضافة للسلة ✓",
+  en: "Added to cart ✓",
+  fr: "Ajouté au panier ✓",
+  es: "Añadido al carrito ✓",
+  de: "In den Warenkorb ✓",
+  tr: "Sepete eklendi ✓",
+  zh: "已加入购物车 ✓",
+  ja: "カートに追加しました ✓",
+  pt: "Adicionado ao carrinho ✓",
 };
 
 export default function AddToCartButton({
   product,
   selectedVariants = {},
+  quantity = 1,
   disabled = false,
 }: AddToCartButtonProps) {
   const dispatch = useAppDispatch();
   const { t, language } = useTranslation();
   const [isPurchased, setIsPurchased] = useState(false);
 
-  const isUnavailable =
-    !product.isAvailable || product.stock <= 0;
-
+  const isUnavailable = !product.isAvailable || product.stock <= 0;
   const requiresSelection = getRequiredVariantGroups(product.variants).some(
     (group) => !selectedVariants[group]
   );
@@ -52,6 +52,7 @@ export default function AddToCartButton({
       addToCart({
         product,
         selectedVariants,
+        quantity,
       })
     );
 
@@ -61,9 +62,7 @@ export default function AddToCartButton({
   return (
     <button
       type="button"
-      className={`${styles.button} ${
-        isPurchased ? styles.purchased : ""
-      }`}
+      className={`${styles.button} ${isPurchased ? styles.purchased : ""}`}
       disabled={
         disabled ||
         isUnavailable ||
