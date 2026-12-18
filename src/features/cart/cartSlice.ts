@@ -1,4 +1,3 @@
-
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { Product } from "@/types/product";
 
@@ -16,6 +15,7 @@ interface CartState {
 interface AddToCartPayload {
   product: Product;
   selectedVariants?: Record<string, string>;
+  quantity?: number;
 }
 
 interface UpdateCartQuantityPayload {
@@ -46,24 +46,28 @@ const cartSlice = createSlice({
     addToCart: (state, action: PayloadAction<AddToCartPayload>) => {
       const { product } = action.payload;
       const selectedVariants = action.payload.selectedVariants ?? {};
+      const requestedQuantity = Math.max(
+        1,
+        Math.floor(action.payload.quantity ?? 1)
+      );
 
       if (!product.isAvailable || product.stock <= 0) return;
 
       const lineId = createLineId(product.id, selectedVariants);
-
       const existingItem = state.items.find(
         (item) => item.lineId === lineId
       );
 
       if (existingItem) {
-        if (existingItem.quantity < product.stock) {
-          existingItem.quantity += 1;
-        }
+        existingItem.quantity = Math.min(
+          product.stock,
+          existingItem.quantity + requestedQuantity
+        );
       } else {
         state.items.push({
           lineId,
           product,
-          quantity: 1,
+          quantity: Math.min(product.stock, requestedQuantity),
           selectedVariants,
         });
       }
@@ -80,10 +84,7 @@ const cartSlice = createSlice({
       action: PayloadAction<UpdateCartQuantityPayload>
     ) => {
       const { lineId, quantity } = action.payload;
-
-      const item = state.items.find(
-        (item) => item.lineId === lineId
-      );
+      const item = state.items.find((item) => item.lineId === lineId);
 
       if (!item) return;
 
@@ -91,8 +92,11 @@ const cartSlice = createSlice({
         state.items = state.items.filter(
           (item) => item.lineId !== lineId
         );
-      } else if (quantity <= item.product.stock) {
-        item.quantity = quantity;
+      } else {
+        item.quantity = Math.min(
+          item.product.stock,
+          Math.floor(quantity)
+        );
       }
     },
 
