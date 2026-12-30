@@ -210,7 +210,7 @@ export default function AdminDashboard() {
         (order) => order.status === "cancelled"
       ).length,
     };
-  }, [orders, products, categories]);
+  }, [orders, products]);
 
   const columns = useMemo<ColumnDef<Order, unknown>[]>(
     () => [
