@@ -134,7 +134,7 @@ export default function StoreProvider({ children }: StoreProviderProps) {
       }
     );
 
-    const unsubscribe = store.subscribe(() => {    const unsubscribe = store.subscribe(() => {
+    const unsubscribe = store.subscribe(() => {
       const state = store.getState();
 
       localStorage.setItem(
