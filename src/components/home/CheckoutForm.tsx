@@ -63,6 +63,8 @@ const checkoutLabels: Record<LanguageCode, {
   subtotal: string;
   shipping: string;
   freeShipping: string;
+  ordersClosedTitle: string;
+  ordersClosedDescription: string;
 }> = {
   ar: {
     title: "إتمام الشراء",
@@ -100,6 +102,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "إجمالي المنتجات",
     shipping: "الشحن",
     freeShipping: "مجاني",
+    ordersClosedTitle: "استقبال الطلبات متوقف حاليًا",
+    ordersClosedDescription: "نعتذر عن ذلك. المتجر لا يستقبل طلبات جديدة في الوقت الحالي. يرجى المحاولة مرة أخرى لاحقًا.",
   },
   en: {
     title: "Checkout",
@@ -137,6 +141,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Products subtotal",
     shipping: "Shipping",
     freeShipping: "Free",
+    ordersClosedTitle: "Orders are currently closed",
+    ordersClosedDescription: "Sorry, the store is not accepting new orders right now. Please try again later.",
   },
   fr: {
     title: "Finaliser la commande",
@@ -174,6 +180,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Sous-total des produits",
     shipping: "Livraison",
     freeShipping: "Gratuit",
+    ordersClosedTitle: "Les commandes sont temporairement fermées",
+    ordersClosedDescription: "Désolé, le magasin n'accepte pas de nouvelles commandes pour le moment. Veuillez réessayer plus tard.",
   },
   es: {
     title: "Finalizar compra",
@@ -211,6 +219,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Subtotal de productos",
     shipping: "Envío",
     freeShipping: "Gratis",
+    ordersClosedTitle: "Los pedidos están cerrados temporalmente",
+    ordersClosedDescription: "Lo sentimos, la tienda no acepta nuevos pedidos en este momento. Inténtalo de nuevo más tarde.",
   },
   de: {
     title: "Kasse",
@@ -248,6 +258,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Zwischensumme",
     shipping: "Versand",
     freeShipping: "Kostenlos",
+    ordersClosedTitle: "Bestellungen sind derzeit geschlossen",
+    ordersClosedDescription: "Der Shop nimmt derzeit keine neuen Bestellungen an. Bitte versuche es später erneut.",
   },
   tr: {
     title: "Ödeme",
@@ -285,6 +297,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Ürünler toplamı",
     shipping: "Kargo",
     freeShipping: "Ücretsiz",
+    ordersClosedTitle: "Sipariş alımı şu anda kapalı",
+    ordersClosedDescription: "Mağaza şu anda yeni sipariş kabul etmiyor. Lütfen daha sonra tekrar deneyin.",
   },
   zh: {
     title: "结账",
@@ -322,6 +336,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "商品小计",
     shipping: "运费",
     freeShipping: "免费",
+    ordersClosedTitle: "目前暂停接收订单",
+    ordersClosedDescription: "抱歉，商店目前不接受新订单，请稍后再试。",
   },
   ja: {
     title: "ご注文手続き",
@@ -359,6 +375,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "商品小計",
     shipping: "送料",
     freeShipping: "無料",
+    ordersClosedTitle: "現在ご注文を受け付けていません",
+    ordersClosedDescription: "申し訳ありません。現在、新しい注文を受け付けていません。しばらくしてからもう一度お試しください。",
   },
   pt: {
     title: "Finalizar compra",
@@ -396,6 +414,8 @@ const checkoutLabels: Record<LanguageCode, {
     subtotal: "Subtotal dos produtos",
     shipping: "Frete",
     freeShipping: "Grátis",
+    ordersClosedTitle: "Os pedidos estão temporariamente fechados",
+    ordersClosedDescription: "Desculpe, a loja não está aceitando novos pedidos no momento. Tente novamente mais tarde.",
   },
 };
 
@@ -445,7 +465,7 @@ export default function CheckoutForm() {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (items.length === 0) return;
+    if (!storeSettings.acceptOrders || items.length === 0) return;
 
     const formData = new FormData(event.currentTarget);
 
@@ -480,7 +500,11 @@ export default function CheckoutForm() {
     const result = dispatch(placeOrder(order));
 
     if (!result.success) {
-      setStockError(stockErrorMessages[language]);
+      setStockError(
+        result.reason === "orders-disabled"
+          ? labels.ordersClosedDescription
+          : stockErrorMessages[language]
+      );
       return;
     }
 
@@ -509,6 +533,19 @@ export default function CheckoutForm() {
         </Link>
 
         <Link href="/products" className={styles.continueLink}>
+          {t.continueShopping}
+        </Link>
+      </div>
+    );
+  }
+
+  if (!storeSettings.acceptOrders) {
+    return (
+      <div className={styles.empty} role="status">
+        <div className={styles.emptyIcon}>🛍</div>
+        <h2>{labels.ordersClosedTitle}</h2>
+        <p>{labels.ordersClosedDescription}</p>
+        <Link href="/products" className={styles.primaryButton}>
           {t.continueShopping}
         </Link>
       </div>
