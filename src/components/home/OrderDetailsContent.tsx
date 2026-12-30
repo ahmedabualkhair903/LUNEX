@@ -47,6 +47,7 @@ const orderDetailsLabels: Record<
     pending: string;
     cancelled: string;
     total: string;
+    shipping: string;
     cancelOrder: string;
     confirmCancel: string;
   }
@@ -75,6 +76,7 @@ const orderDetailsLabels: Record<
     pending: "قيد الانتظار",
     cancelled: "ملغي",
     total: "الإجمالي",
+    shipping: "الشحن",
     cancelOrder: "إلغاء الطلب",
     confirmCancel: "هل أنت متأكد أنك تريد إلغاء هذا الطلب؟",
   },
@@ -102,6 +104,7 @@ const orderDetailsLabels: Record<
     pending: "Pending",
     cancelled: "Cancelled",
     total: "Total",
+    shipping: "Shipping",
     cancelOrder: "Cancel Order",
     confirmCancel: "Are you sure you want to cancel this order?",
   },
@@ -129,6 +132,7 @@ const orderDetailsLabels: Record<
     pending: "En attente",
     cancelled: "Annulée",
     total: "Total",
+    shipping: "Livraison",
     cancelOrder: "Annuler la commande",
     confirmCancel: "Voulez-vous vraiment annuler cette commande ?",
   },
@@ -156,6 +160,7 @@ const orderDetailsLabels: Record<
     pending: "Pendiente",
     cancelled: "Cancelado",
     total: "Total",
+    shipping: "Envío",
     cancelOrder: "Cancelar pedido",
     confirmCancel: "¿Seguro que quieres cancelar este pedido?",
   },
@@ -183,6 +188,7 @@ const orderDetailsLabels: Record<
     pending: "Ausstehend",
     cancelled: "Storniert",
     total: "Gesamt",
+    shipping: "Versand",
     cancelOrder: "Bestellung stornieren",
     confirmCancel: "Möchtest du diese Bestellung wirklich stornieren?",
   },
@@ -210,6 +216,7 @@ const orderDetailsLabels: Record<
     pending: "Beklemede",
     cancelled: "İptal edildi",
     total: "Toplam",
+    shipping: "Kargo",
     cancelOrder: "Siparişi iptal et",
     confirmCancel: "Bu siparişi iptal etmek istediğinizden emin misiniz?",
   },
@@ -237,6 +244,7 @@ const orderDetailsLabels: Record<
     pending: "待处理",
     cancelled: "已取消",
     total: "总计",
+    shipping: "运费",
     cancelOrder: "取消订单",
     confirmCancel: "确定要取消此订单吗？",
   },
@@ -264,6 +272,7 @@ const orderDetailsLabels: Record<
     pending: "保留中",
     cancelled: "キャンセル済み",
     total: "合計",
+    shipping: "送料",
     cancelOrder: "注文をキャンセル",
     confirmCancel: "この注文をキャンセルしてもよろしいですか？",
   },
@@ -291,6 +300,7 @@ const orderDetailsLabels: Record<
     pending: "Pendente",
     cancelled: "Cancelado",
     total: "Total",
+    shipping: "Frete",
     cancelOrder: "Cancelar pedido",
     confirmCancel: "Tem certeza de que deseja cancelar este pedido?",
   },
@@ -451,9 +461,20 @@ export default function OrderDetailsContent({
           </span>
         </p>
 
+        <p>
+          {labels.shipping}:{" "}
+          <PriceDisplay
+            amount={order.shippingFeeUSD ?? 0}
+            sourceCurrency="USD"
+          />
+        </p>
+
         <strong className={styles.total}>
           {labels.total}:{" "}
-          <PriceDisplay amount={order.subtotal} sourceCurrency="USD" />
+          <PriceDisplay
+            amount={order.totalUSD ?? order.subtotal}
+            sourceCurrency="USD"
+          />
         </strong>
       </div>
 
