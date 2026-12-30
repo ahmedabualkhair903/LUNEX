@@ -15,6 +15,13 @@ import {
 export const placeOrder =
   (order: Order) =>
   (dispatch: AppDispatch, getState: () => RootState) => {
+    if (!getState().storeSettings.acceptOrders) {
+      return {
+        success: false as const,
+        reason: "orders-disabled" as const,
+      };
+    }
+
     const products = getState().products.items;
 
     // تجميع الكميات لو المنتج موجود في أكثر من سطر بالسلة.
@@ -43,6 +50,7 @@ export const placeOrder =
       ) {
         return {
           success: false as const,
+          reason: "stock-unavailable" as const,
         };
       }
     }
