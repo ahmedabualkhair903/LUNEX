@@ -27,25 +27,30 @@ interface StoreProviderProps {
   children: React.ReactNode;
 }
 
+function restoreStoredValue<T>(
+  key: string,
+  restore: (value: T) => void
+) {
+  try {
+    const savedValue = localStorage.getItem(key);
+
+    if (savedValue === null) return;
+
+    restore(JSON.parse(savedValue) as T);
+  } catch (error) {
+    console.error(`Failed to restore "${key}" from localStorage.`, error);
+  }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 export default function StoreProvider({ children }: StoreProviderProps) {
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem("store-cart");
-      const savedWishlist = localStorage.getItem("store-wishlist");
-      const savedOrders = localStorage.getItem("store-orders");
-      const savedUser = localStorage.getItem("store-user");
-      const savedSettings = localStorage.getItem("store-settings");
-      const savedProducts = localStorage.getItem("store-products");
-      const savedCategories = localStorage.getItem("store-categories");
-      const savedStoreSettings = localStorage.getItem(
-        "store-business-settings"
-      );
-
-      if (savedSettings) {
-        const parsedSettings = JSON.parse(
-          savedSettings
-        ) as Partial<LocaleSettings>;
-
+    restoreStoredValue<Partial<LocaleSettings>>(
+      "store-settings",
+      (parsedSettings) => {
         if (
           ["ar", "en", "fr", "es", "de", "tr", "zh", "ja", "pt"].includes(
             parsedSettings.language ?? ""
@@ -55,11 +60,12 @@ export default function StoreProvider({ children }: StoreProviderProps) {
           store.dispatch(hydrateSettings(parsedSettings as LocaleSettings));
         }
       }
+    );
 
-      if (savedStoreSettings) {
-        const parsedStoreSettings = JSON.parse(
-          savedStoreSettings
-        ) as Partial<StorefrontSettings>;
+    restoreStoredValue<Partial<StorefrontSettings>>(
+      "store-business-settings",
+      (parsedStoreSettings) => {
+        if (!isRecord(parsedStoreSettings)) return;
 
         store.dispatch(
           hydrateStoreSettings({
@@ -87,43 +93,48 @@ export default function StoreProvider({ children }: StoreProviderProps) {
           })
         );
       }
+    );
 
-      if (savedProducts) {
-        const parsedProducts = JSON.parse(savedProducts) as Product[];
-
-        if (Array.isArray(parsedProducts)) {
-          store.dispatch(hydrateProducts(parsedProducts));
-        }
+    restoreStoredValue<Product[]>("store-products", (parsedProducts) => {
+      if (Array.isArray(parsedProducts)) {
+        store.dispatch(hydrateProducts(parsedProducts));
       }
+    });
 
-      if (savedCart) {
-        store.dispatch(hydrateCart(JSON.parse(savedCart) as CartItem[]));
+    restoreStoredValue<CartItem[]>("store-cart", (parsedCart) => {
+      if (Array.isArray(parsedCart)) {
+        store.dispatch(hydrateCart(parsedCart));
       }
+    });
 
-      if (savedWishlist) {
-        store.dispatch(hydrateWishlist(JSON.parse(savedWishlist) as Product[]));
+    restoreStoredValue<Product[]>("store-wishlist", (parsedWishlist) => {
+      if (Array.isArray(parsedWishlist)) {
+        store.dispatch(hydrateWishlist(parsedWishlist));
       }
+    });
 
-      if (savedOrders) {
-        store.dispatch(hydrateOrders(JSON.parse(savedOrders) as Order[]));
+    restoreStoredValue<Order[]>("store-orders", (parsedOrders) => {
+      if (Array.isArray(parsedOrders)) {
+        store.dispatch(hydrateOrders(parsedOrders));
       }
+    });
 
-      if (savedUser) {
-        store.dispatch(hydrateAuth(JSON.parse(savedUser) as User));
+    restoreStoredValue<User | null>("store-user", (parsedUser) => {
+      if (parsedUser === null || isRecord(parsedUser)) {
+        store.dispatch(hydrateAuth(parsedUser as User | null));
       }
+    });
 
-      if (savedCategories) {
-        const parsedCategories = JSON.parse(savedCategories) as Category[];
-
+    restoreStoredValue<Category[]>(
+      "store-categories",
+      (parsedCategories) => {
         if (Array.isArray(parsedCategories)) {
           store.dispatch(hydrateCategories(parsedCategories));
         }
       }
-    } catch {
-      console.error("Failed to restore saved store data.");
-    }
+    );
 
-    const unsubscribe = store.subscribe(() => {
+    const unsubscribe = store.subscribe(() => {    const unsubscribe = store.subscribe(() => {
       const state = store.getState();
 
       localStorage.setItem(
