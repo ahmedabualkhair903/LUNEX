@@ -312,7 +312,10 @@ export default function OrdersContent() {
 
               <strong>
                 {labels.total}:{" "}
-                <PriceDisplay amount={order.subtotal} sourceCurrency="USD" />
+                <PriceDisplay
+                  amount={order.totalUSD ?? order.subtotal}
+                  sourceCurrency="USD"
+                />
               </strong>
             </div>
 
