@@ -266,6 +266,8 @@
 
 .dotPending,
 .dotConfirmed,
+.dotShipped,
+.dotDelivered,
 .dotCancelled {
   width: 8px;
   height: 8px;
@@ -279,6 +281,14 @@
 
 .dotConfirmed {
   background: #26996a;
+}
+
+.dotShipped {
+  background: #2878d0;
+}
+
+.dotDelivered {
+  background: #168477;
 }
 
 .dotCancelled {
@@ -435,6 +445,16 @@
 .confirmed {
   background: #e9f8f1;
   color: #25875f;
+}
+
+.shipped {
+  background: #edf5ff;
+  color: #2878d0;
+}
+
+.delivered {
+  background: #e8f7f5;
+  color: #168477;
 }
 
 .cancelled {
