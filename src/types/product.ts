@@ -57,6 +57,8 @@ export interface Product {
 
   stock: number;
   isAvailable: boolean;
+  /** True when an admin has manually disabled this product. */
+  isManuallyDisabled?: boolean;
 
   variants?: ProductVariant[];
   specifications?: ProductSpecification[];
