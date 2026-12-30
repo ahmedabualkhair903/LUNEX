@@ -35,6 +35,7 @@ import {
   Clock3,
   CheckCircle2,
   XCircle,
+  Truck,
   TrendingUp,
   ChartNoAxesCombined,
   ArrowLeft,
@@ -87,6 +88,20 @@ function getStatus(status: Order["status"]) {
       return {
         label: "مؤكد",
         className: styles.confirmed,
+        icon: CheckCircle2,
+      };
+
+    case "shipped":
+      return {
+        label: "تم الشحن",
+        className: styles.shipped,
+        icon: Truck,
+      };
+
+    case "delivered":
+      return {
+        label: "تم التوصيل",
+        className: styles.delivered,
         icon: CheckCircle2,
       };
 
@@ -182,6 +197,12 @@ export default function AdminDashboard() {
       ).length,
       confirmedOrders: orders.filter(
         (order) => order.status === "confirmed"
+      ).length,
+      shippedOrders: orders.filter(
+        (order) => order.status === "shipped"
+      ).length,
+      deliveredOrders: orders.filter(
+        (order) => order.status === "delivered"
       ).length,
       cancelledOrders: orders.filter(
         (order) => order.status === "cancelled"
@@ -496,6 +517,22 @@ const StatusIcon = status.icon;
                 <span>مؤكدة</span>
               </div>
               <strong>{formatNumber(stats.confirmedOrders)}</strong>
+            </div>
+
+            <div className={styles.statusRow}>
+              <div className={styles.statusName}>
+                <span className={styles.dotShipped} />
+                <span>تم الشحن</span>
+              </div>
+              <strong>{formatNumber(stats.shippedOrders)}</strong>
+            </div>
+
+            <div className={styles.statusRow}>
+              <div className={styles.statusName}>
+                <span className={styles.dotDelivered} />
+                <span>تم التوصيل</span>
+              </div>
+              <strong>{formatNumber(stats.deliveredOrders)}</strong>
             </div>
 
             <div className={styles.statusRow}>
