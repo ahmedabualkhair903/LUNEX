@@ -19,7 +19,6 @@ import {
   ToggleRight,
 } from "lucide-react";
 
-import { categories } from "@/data/categories";
 import { products as initialProducts } from "@/data/products";
 import {
   addProduct,
@@ -29,6 +28,7 @@ import {
   updateProduct,
 } from "@/features/products/productsSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { selectCategories } from "@/features/categories/categoriesSlice";
 import type { Product } from "@/types/product";
 
 import styles from "./Products.module.css";
@@ -54,7 +54,7 @@ const emptyForm: ProductForm = {
   description: "",
   price: "",
   originalPrice: "",
-  categoryId: categories[0]?.id ?? "",
+  categoryId: "",
   brand: "",
   stock: "0",
   imageUrl: "",
@@ -80,6 +80,7 @@ function createProductId() {
 export default function AdminProductsPage() {
   const dispatch = useAppDispatch();
   const products = useAppSelector(selectProducts);
+  const categories = useAppSelector(selectCategories);
 
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -645,6 +646,9 @@ export default function AdminProductsPage() {
                     }
                     required
                   >
+                    <option value="" disabled>
+                      اختر القسم
+                    </option>
                     {categories.map((category) => (
                       <option key={category.id} value={category.id}>
                         {category.name}
