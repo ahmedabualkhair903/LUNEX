@@ -181,11 +181,9 @@ export default function LoginForm() {
         return;
       }
 
-      const {
-        passwordHash: _passwordHash,
-        passwordSalt: _passwordSalt,
-        ...safeUser
-      } = user;
+      const safeUser = { ...user };
+      delete safeUser.passwordHash;
+      delete safeUser.passwordSalt;
 
       dispatch(login(safeUser));
       router.push("/account/profile");
