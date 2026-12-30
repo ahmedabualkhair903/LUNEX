@@ -4,10 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import {
-  cancelOrder,
-  selectOrders,
-} from "@/features/orders/ordersSlice";
+import { selectOrders } from "@/features/orders/ordersSlice";
+import { cancelOrderAndRestock } from "@/features/orders/orderThunks";
 
 import { useTranslation } from "@/hooks/useTranslation";
 import type { LanguageCode } from "@/types/locale";
@@ -335,7 +333,7 @@ export default function OrderDetailsContent({
 
     if (!confirmed) return;
 
-    dispatch(cancelOrder(order.id));
+    dispatch(cancelOrderAndRestock(order.id));
   };
 
   if (!order) {
