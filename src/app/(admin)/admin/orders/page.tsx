@@ -249,7 +249,7 @@ export default function AdminOrdersPage() {
                   </td>
 
                   <td className={styles.total}>
-                    ${order.subtotal.toFixed(2)}
+                    ${(order.totalUSD ?? order.subtotal).toFixed(2)}
                   </td>
 
                   <td>
@@ -429,6 +429,10 @@ export default function AdminOrdersPage() {
 
               <div className={styles.orderSummary}>
                 <div>
+                  <span>رسوم الشحن</span>
+                  <strong>${(selectedOrder.shippingFeeUSD ?? 0).toFixed(2)}</strong>
+                </div>
+                <div>
                   <span>طريقة الدفع</span>
                   <strong>
                     {selectedOrder.paymentMethod === "cash"
@@ -439,7 +443,7 @@ export default function AdminOrdersPage() {
 
                 <div className={styles.summaryTotal}>
                   <span>إجمالي الطلب</span>
-                  <strong>${selectedOrder.subtotal.toFixed(2)}</strong>
+                  <strong>${(selectedOrder.totalUSD ?? selectedOrder.subtotal).toFixed(2)}</strong>
                 </div>
               </div>
 
