@@ -25,7 +25,13 @@ const productsSlice = createSlice({
 
   reducers: {
     hydrateProducts: (state, action: PayloadAction<Product[]>) => {
-      state.items = action.payload;
+      state.items = action.payload.map((product) => ({
+        ...product,
+        // Older saved products did not track manual availability separately.
+        isManuallyDisabled:
+          product.isManuallyDisabled ??
+          (!product.isAvailable && product.stock > 0),
+      }));
     },
 
     addProduct: (state, action: PayloadAction<Product>) => {
@@ -66,7 +72,8 @@ const productsSlice = createSlice({
         if (!product) continue;
 
         product.stock = Math.max(0, product.stock - item.quantity);
-        product.isAvailable = product.stock > 0;
+        product.isAvailable =
+          product.stock > 0 && !product.isManuallyDisabled;
         product.updatedAt = action.payload.updatedAt;
       }
     },
@@ -83,7 +90,8 @@ const productsSlice = createSlice({
         if (!product) continue;
 
         product.stock += item.quantity;
-        product.isAvailable = product.stock > 0;
+        product.isAvailable =
+          product.stock > 0 && !product.isManuallyDisabled;
         product.updatedAt = action.payload.updatedAt;
       }
     },
@@ -101,7 +109,9 @@ const productsSlice = createSlice({
       );
 
       if (product) {
-        product.isAvailable = action.payload.isAvailable;
+        product.isManuallyDisabled = !action.payload.isAvailable;
+        product.isAvailable =
+          action.payload.isAvailable && product.stock > 0;
         product.updatedAt = action.payload.updatedAt;
       }
     },
