@@ -22,6 +22,8 @@ import styles from "./CheckoutForm.module.css";
 import PriceDisplay from "./PriceDisplay";
 import { getProductTranslation } from "@/data/productTranslations";
 import { getTranslatedVariantName } from "@/lib/productVariants";
+import { selectStoreSettings } from "@/features/storeSettings/storeSettingsSlice";
+import { convertCurrency } from "@/lib/currency";
 
 type PaymentMethod = "cash" | "card";
 
@@ -59,6 +61,7 @@ const checkoutLabels: Record<LanguageCode, {
   paymentSimulation: string;
   secureNote: string;
   subtotal: string;
+  shipping: string;
   freeShipping: string;
 }> = {
   ar: {
@@ -95,7 +98,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "محاكاة فقط",
     secureNote: "بياناتك تستخدم لإتمام الطلب التجريبي فقط.",
     subtotal: "إجمالي المنتجات",
-    freeShipping: "يتم تحديد الشحن لاحقًا",
+    shipping: "الشحن",
+    freeShipping: "مجاني",
   },
   en: {
     title: "Checkout",
@@ -131,7 +135,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Simulation only",
     secureNote: "Your information is used for this demo order only.",
     subtotal: "Products subtotal",
-    freeShipping: "Shipping calculated later",
+    shipping: "Shipping",
+    freeShipping: "Free",
   },
   fr: {
     title: "Finaliser la commande",
@@ -167,7 +172,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Simulation uniquement",
     secureNote: "Vos informations sont utilisées uniquement pour cette démo.",
     subtotal: "Sous-total des produits",
-    freeShipping: "Livraison calculée ultérieurement",
+    shipping: "Livraison",
+    freeShipping: "Gratuit",
   },
   es: {
     title: "Finalizar compra",
@@ -203,7 +209,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Solo simulación",
     secureNote: "Tu información se utiliza únicamente para este pedido de prueba.",
     subtotal: "Subtotal de productos",
-    freeShipping: "Envío calculado más tarde",
+    shipping: "Envío",
+    freeShipping: "Gratis",
   },
   de: {
     title: "Kasse",
@@ -239,7 +246,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Nur Simulation",
     secureNote: "Deine Daten werden nur für diese Demo-Bestellung verwendet.",
     subtotal: "Zwischensumme",
-    freeShipping: "Versand wird später berechnet",
+    shipping: "Versand",
+    freeShipping: "Kostenlos",
   },
   tr: {
     title: "Ödeme",
@@ -275,7 +283,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Yalnızca simülasyon",
     secureNote: "Bilgileriniz yalnızca bu demo sipariş için kullanılır.",
     subtotal: "Ürünler toplamı",
-    freeShipping: "Kargo daha sonra hesaplanır",
+    shipping: "Kargo",
+    freeShipping: "Ücretsiz",
   },
   zh: {
     title: "结账",
@@ -311,7 +320,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "仅供模拟",
     secureNote: "您的信息仅用于此演示订单。",
     subtotal: "商品小计",
-    freeShipping: "运费稍后计算",
+    shipping: "运费",
+    freeShipping: "免费",
   },
   ja: {
     title: "ご注文手続き",
@@ -347,7 +357,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "シミュレーションのみ",
     secureNote: "お客様の情報はこのデモ注文のみに使用されます。",
     subtotal: "商品小計",
-    freeShipping: "送料は後ほど計算されます",
+    shipping: "送料",
+    freeShipping: "無料",
   },
   pt: {
     title: "Finalizar compra",
@@ -383,7 +394,8 @@ const checkoutLabels: Record<LanguageCode, {
     paymentSimulation: "Apenas simulação",
     secureNote: "Seus dados são usados apenas para este pedido de demonstração.",
     subtotal: "Subtotal dos produtos",
-    freeShipping: "Frete calculado posteriormente",
+    shipping: "Frete",
+    freeShipping: "Grátis",
   },
 };
 
@@ -404,6 +416,22 @@ export default function CheckoutForm() {
 
   const items = useAppSelector(selectCartItems);
   const subtotal = useAppSelector(selectCartTotalPrice);
+  const storeSettings = useAppSelector(selectStoreSettings);
+
+  const shippingThresholdUSD = convertCurrency(
+    storeSettings.freeShippingThreshold,
+    storeSettings.shippingCurrency,
+    "USD"
+  );
+  const shippingFeeUSD = convertCurrency(
+    storeSettings.shippingFee,
+    storeSettings.shippingCurrency,
+    "USD"
+  );
+  const hasFreeShipping =
+    shippingThresholdUSD > 0 && subtotal >= shippingThresholdUSD;
+  const shipping = hasFreeShipping ? 0 : shippingFeeUSD;
+  const total = subtotal + shipping;
 
   const { t, language } = useTranslation();
   const labels = checkoutLabels[language];
@@ -442,6 +470,8 @@ export default function CheckoutForm() {
         selectedVariants: item.selectedVariants ?? {},
       })),
       subtotal,
+      shippingFeeUSD: shipping,
+      totalUSD: total,
       paymentMethod,
       status: "confirmed",
       createdAt: new Date().toISOString(),
@@ -767,14 +797,19 @@ export default function CheckoutForm() {
             </strong>
           </div>
 
-          <div className={styles.shippingRow}>
-            <span>{labels.freeShipping}</span>
+          <div className={styles.totalRow}>
+            <span>{labels.shipping}</span>
+            <strong>
+              {hasFreeShipping ? labels.freeShipping : (
+                <PriceDisplay amount={shipping} sourceCurrency="USD" />
+              )}
+            </strong>
           </div>
 
           <div className={styles.grandTotal}>
             <span>{t.total}</span>
             <strong>
-              <PriceDisplay amount={subtotal} sourceCurrency="USD" />
+              <PriceDisplay amount={total} sourceCurrency="USD" />
             </strong>
           </div>
 
