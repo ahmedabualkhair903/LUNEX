@@ -6,8 +6,8 @@ import { useSelector } from "react-redux";
 import type { RootState } from "@/store";
 import type { Order } from "@/types/order";
 
-import { products } from "@/data/products";
-import { categories } from "@/data/categories";
+import { selectProducts } from "@/features/products/productsSlice";
+import { selectCategories } from "@/features/categories/categoriesSlice";
 
 import {
   useReactTable,
@@ -124,6 +124,8 @@ export default function AdminDashboard() {
   const orders = useSelector(
     (state: RootState) => state.orders.items
   );
+  const products = useSelector(selectProducts);
+  const categories = useSelector(selectCategories);
 
   const [chartData, setChartData] = useState<ChartDay[]>([]);
 
@@ -208,7 +210,7 @@ export default function AdminDashboard() {
         (order) => order.status === "cancelled"
       ).length,
     };
-  }, [orders]);
+  }, [orders, products, categories]);
 
   const columns = useMemo<ColumnDef<Order, unknown>[]>(
     () => [
