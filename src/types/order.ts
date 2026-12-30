@@ -28,7 +28,10 @@ export interface Order {
   id: string;
   customer: CustomerInfo;
   items: OrderItem[];
+  /** Monetary totals are stored in USD. */
   subtotal: number;
+  shippingFeeUSD?: number;
+  totalUSD?: number;
   paymentMethod: PaymentMethod;
   status: OrderStatus;
   stockReserved?: boolean;
